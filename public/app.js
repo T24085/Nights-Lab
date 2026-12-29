@@ -1,3 +1,4 @@
+import {markSelection} from './selection.js'
 import {tempo,showSetup,clock,format,left,outcome} from './time.js'
 import {startCup,currentCup,finishRound,renderCup} from './cup.js'
 import {initStats,queue} from './stats.js'
@@ -143,6 +144,20 @@ function paint(){
  const view=comparing?new Chess(comparing.fen):g
  board.classList.toggle('comparing',Boolean(comparing))
  const targets=selected?g.moves({square:selected,verbose:true}).map(m=>m.to):[]
+ const positionKey=side+' '+view.fen()+' '+Boolean(comparing)
+ if(board.dataset.position===positionKey){
+  markSelection(board,selected,targets,drag?.img)
+  if(board.dataset.guide!==(guide||'')){
+   board.dataset.guide=guide||''
+   for(const tile of board.querySelectorAll('button[data-s]'))
+    tile.classList.toggle('best',Boolean(!comparing&&guide?.includes(tile.dataset.s)))
+   board.querySelector('.arrows')?.remove()
+   board.insertAdjacentHTML('beforeend',arrows(side,guide,comparing?.actual))
+  }
+  return
+ }
+ board.dataset.position=positionKey
+ board.dataset.guide=guide||''
  const last=view.history({verbose:true}).at(-1)
  let html=''
  for(let i=0;i<64;i++){
@@ -186,6 +201,7 @@ board.onpointerdown=e=>{
 }
 window.onpointermove=e=>{
  if(!drag?.img)return
+ drag.img.parentNode.style.zIndex='4'
  drag.img.style.cssText='z-index:5;transform:translate('+(e.clientX-drag.x)+'px,'+(e.clientY-drag.y)+'px)'
 }
 window.onpointerup=e=>{

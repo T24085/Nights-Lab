@@ -91,8 +91,6 @@ header #mediaButton[aria-pressed=true]{color:#b6c7ff;background:#242c50}
 #watchShell.floatingVideo #watchBox .kw-live,#watchShell.floatingVideo #watchBox .kw-browse~div{display:none}
 #watchShell.floatingVideo iframe{min-height:200px}
 @media(max-width:1130px) and (min-width:1000px){#desk .kr-setup{display:flex!important;flex-direction:column}#desk .kr-setup .kr-sidebar{order:-1}}
-#board{grid-template-rows:repeat(8,minmax(0,1fr))}
-#board .target:after{position:absolute;box-sizing:border-box;pointer-events:none}
 #playArea:not(.kr-room) section>.row b{white-space:nowrap}
 #playArea:not(.kr-room) #oppTime:not([hidden])~#arrowToggle{display:none}
 #playArea.competition #matchState{order:-3}

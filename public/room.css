@@ -46,5 +46,3 @@
  #desk:not(.expanded) main.kr-room.kr-setup{display:flex;flex-direction:column}
  .kr-room.kr-setup .kr-sidebar{order:-1;margin-bottom:10px}
 }
-.kr-room #board{grid-template-rows:repeat(8,minmax(0,1fr))}
-.kr-room #board .target:after{position:absolute;box-sizing:border-box;pointer-events:none}

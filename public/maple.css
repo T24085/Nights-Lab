@@ -7,7 +7,8 @@
  background-color:#e0ebfa;isolation:isolate
 }
 #board .dark,.ka-board .ka-dark{background-color:#6885b2}
-#board .active{background:#a3dfff}
+/* Selection stays inside the existing tile, including on a suggested move. */
+#board button.active{box-shadow:inset 0 0 0 clamp(3px,.35vw,5px) #38bcff,inset 0 0 0 100px #50caff30}
 #board button:before,.ka-board>div:before{
  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
  background:url(maple.webp) var(--x,0%) var(--y,0%) / 450% 450%;
@@ -16,7 +17,7 @@
 #board .dark:before,.ka-board .ka-dark:before{
  transform:rotate(90deg);filter:brightness(.68) contrast(1.45);opacity:.38
 }
-#board .active:before,#board .last:before,#board .best:before,.ka-board .ka-last:before{opacity:.13}
+#board .last:before,#board .best:before,.ka-board .ka-last:before{opacity:.13}
 #board img,.ka-board img{filter:drop-shadow(0 2px 1px #0c163d4a) drop-shadow(0 1px 0 #fff3)}
 #board button:hover{filter:brightness(1.065)}
 #board i,#board u{font-weight:700}

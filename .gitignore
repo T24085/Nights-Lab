@@ -12,6 +12,7 @@
 !/modes-test.cjs
 !/friend-test.cjs
 !/guide-test.cjs
+!/squares-test.cjs
 !/stats-test.cjs
 !/suite.cjs
 !/Start Knightlab.bat

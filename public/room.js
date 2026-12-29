@@ -1,3 +1,4 @@
+import {markSelection} from './selection.js'
 import { Chess } from './chess.js'
 import { clickPiece } from './sound.js'
 
@@ -42,6 +43,12 @@ export function initRoom(el){
  function paint(){
    const legal = selected ? game.moves({square:selected,verbose:true}) : []
    board.classList.toggle('kr-locked',!ownTurn())
+   const positionKey=perspective+' '+game.fen()
+   if(board.dataset.position===positionKey){
+     markSelection(board,selected,legal.map(m=>m.to),drag?.img)
+     return
+   }
+   board.dataset.position=positionKey
    let html=''
    for(let i=0;i<64;i++){
      const j=perspective==='w'?i:63-i
