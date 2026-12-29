@@ -296,6 +296,7 @@ async function refresh(announce=false){
  $('resign').disabled=false
  $('resign').hidden=!live()||closed()||!pos||opponent()
  $('resultCard').hidden=!live()
+ $('practiceNote').hidden=!meta.practice
 
  $('opp').src=(side==='w'?'b':'w')+'K.svg';$('me').src=side+'K.svg'
  $('color').textContent=side==='w'?'White':'Black'
@@ -396,7 +397,7 @@ $('invite').onclick=event=>{
 setInterval(()=>{if(meta.clock&&!meta.end)tick()},100)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
 $('library').onclick=()=>popup('Practice an opening',book.map(b=>b.name+'<p>'+b.moves.join(' ')+'</p><p>'+b.tip+'</p>'),begin)
-$('resign').onclick=()=>popup('Resign this game?<p>This records a loss in your history.</p>',['Resign'],()=>{if(!meta.end&&!tick()){meta.end='resign';refresh()}})
+$('resign').onclick=()=>popup(meta.practice?'End practice?<p>This stays in Practice and won’t affect your stats.</p>':'Resign this game?<p>This records a loss in your history.</p>',['Resign'],()=>{if(!meta.end&&!tick()){meta.end='resign';refresh()}})
 window.addEventListener('graded',e=>{
  if(e.detail.id===meta.id){
   meta.tags=e.detail.tags.slice()

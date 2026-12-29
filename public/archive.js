@@ -10,7 +10,7 @@ const date=g=>new Date(g.started||g.ended)
 const stamp=g=>date(g).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})
 const opening=g=>g.opening||'Free play'
 const rival=g=>g.opponent||'Stockfish '+g.elo
-const mode=g=>[g.mode==='Tournament'?'Tournament R'+g.round:g.mode,g.tc&&g.tc!=='0+0'?g.tc:null].filter(Boolean).join(' ')
+const mode=g=>g.practice?'Practice':[g.mode==='Tournament'?'Tournament R'+g.round:g.mode,g.tc&&g.tc!=='0+0'?g.tc:null].filter(Boolean).join(' ')
 const rating=g=>g.rated&&Number.isFinite(g.before)&&Number.isFinite(g.after)
 const grade=(g,i)=>grades.includes(g.tags?.[i])?g.tags[i]:''
 const mine=(g,i)=>i%2===(g.side==='b'?1:0)

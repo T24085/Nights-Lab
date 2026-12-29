@@ -20,3 +20,8 @@
 #resign{margin-top:10px;font-size:13px;padding:8px 12px;color:#f4b19f}
 @media(max-width:850px){#statsPanel .statGrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){#statsPanel{padding:0 10px 18px}#statsPanel .statHeader{gap:6px;flex-wrap:wrap}#statsPanel .statHeader h2{font-size:17px}#statsPanel .statHeader b{font-size:17px}#statsPanel .statNav button,#statsPanel .statHeader button{padding:10px 8px;font-size:13px}#statsPanel .statGrid{grid-template-columns:repeat(2,1fr)}#statContent>article table{font-size:12px}#statsPanel article{padding:10px}#statsPanel #peak{display:none}header{flex-wrap:wrap;height:auto;padding:9px 0}header strong{font-size:17px}#progress b{margin-left:3px}header button{font-size:11px;padding:9px 6px}}
+
+#practiceNote:not([hidden]){display:block;color:#b7caff;padding:4px 0 8px}
+@media(max-width:460px){
+ #statsPanel .statNav{display:grid;grid-template-columns:1fr 1fr}
+}

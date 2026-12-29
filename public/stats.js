@@ -33,6 +33,8 @@ export function queue(game){
 }
 window.addEventListener('online',flush)
 setInterval(flush,30000)
+// A drill or replay reuses earlier moves. Never count that history as another match.
+const match=g=>!g.practice
 const done=g=>['win','loss','draw'].includes(g.result)
 const signed=x=>(x>0?'+':'')+x
 const rate=(n,d)=>d?Math.round(n*100/d)+'%':'—'
@@ -61,7 +63,7 @@ function leaders(el,data){
   for(const v of [rank,r.name+(r.me?' · You':''),r.elo,r.games,r.wins])row.insertCell().textContent=v
  })
  if(!data.leaders.length)el.querySelector('article').insertAdjacentHTML('beforeend','<p>Finish a game against Stockfish to claim the first spot.</p>')
- const personal=data.games.filter(g=>done(g)&&g.accuracy!=null).sort((a,b)=>b.accuracy-a.accuracy||b.elo-a.elo).slice(0,10)
+ const personal=data.games.filter(g=>match(g)&&done(g)&&g.accuracy!=null).sort((a,b)=>b.accuracy-a.accuracy||b.elo-a.elo).slice(0,10)
  if(personal.length){
  const panel=document.createElement('article')
  panel.innerHTML='<h3>Personal best games</h3><p>Ranked by move score, then opponent strength.</p><table><thead><tr><th>#</th><th>Date</th><th>Result</th><th>Opponent</th><th>Score</th></tr></thead><tbody></tbody></table>'
@@ -77,14 +79,19 @@ export function initStats(stop){
   if(!data)return
   $('alias').value=data.player.name
   $('ratingNow').textContent=data.player.elo
-  $('peak').textContent='Peak '+Math.max(1000,...data.games.filter(g=>g.rated).map(g=>g.after))
+  $('peak').textContent='Peak '+Math.max(1000,...data.games.filter(g=>match(g)&&g.rated).map(g=>g.after))
   for(const btn of dialog.querySelectorAll('[data-tab]'))btn.setAttribute('aria-pressed',btn.dataset.tab===tab)
   $('filters').hidden=tab==='leaders'
   const days=+$('period').value,side=$('sideFilter').value
-  const games=data.games.filter(g=>(!side||side===g.side)&&(!days||(g.ended||g.started)>Date.now()-days*86400000))
+  const games=data.games.filter(g=>(tab==='practice'?!match(g):match(g))&&(!side||side===g.side)&&(!days||(g.ended||g.started)>Date.now()-days*86400000))
   el.replaceChildren()
   if(tab==='overview')overview(el,games,charts)
-  if(tab==='archive')archive(el,games)
+  if(tab==='archive'||tab==='practice')archive(el,games)
+  if(tab==='practice'){
+   const note=document.createElement('p')
+   note.textContent='Opening drills and “Play from here” sessions are saved separately. They don’t affect your match stats, personal bests or Elo.'
+   el.prepend(note)
+  }
   if(tab==='leaders')leaders(el,data)
  }
  for(const btn of dialog.querySelectorAll('[data-tab]'))btn.onclick=()=>{tab=btn.dataset.tab;render()}

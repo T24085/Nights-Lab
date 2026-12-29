@@ -12,7 +12,7 @@ function run(name){
 server.once('listening',async()=>{
  try{
   await run('api')
-  if(process.argv.includes('--browser'))for(const name of ['squares','modes','friend','stats','guide'])await run(name)
+  if(process.argv.includes('--browser'))for(const name of ['practice','squares','modes','friend','stats','guide'])await run(name)
  }catch(e){console.error(e);process.exitCode=1}
  finally{server.close()}
 })
