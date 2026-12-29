@@ -1,0 +1,33 @@
+.kl-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:14px;font-variant-numeric:tabular-nums;text-align:left;color:#eff3f7;font-size:14px}
+.kl-panel{background:#141e34;border:1px solid #283754;border-radius:15px;padding:clamp(14px,2vw,22px);min-width:0;overflow-wrap:anywhere}
+.kl-panel .kl-name{margin:0 0 4px;font-size:17px;font-weight:650}
+.kl-caption,.kl-hint,.kl-score,.kl-tick,.kl-percent{color:#b2c2de;font-size:13px;line-height:1.4}
+.kl-hint{display:grid;place-items:center;text-align:center;padding:22px;min-height:150px}
+.kl-graph{position:relative;margin:25px 9px 20px 44px;height:148px;cursor:crosshair;touch-action:pan-y;color:var(--accent)}
+.kl-graph:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
+.kl-graph>svg,.kl-ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kl-tick{position:absolute;left:0;right:0;border-top:1px dashed #374350;height:1px;pointer-events:none;line-height:0;font-size:12px;text-indent:-42px}
+.kl-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%)}
+.kl-cursor{position:absolute;top:0;height:100%;width:1px;background:currentColor;pointer-events:none}
+.kl-cursor .kl-dot{width:11px;height:11px;border:2px solid #141e34;box-shadow:0 0 0 2px currentColor}
+.kl-detail,.kl-results,.kl-legend>div,.kl-track,.kl-grade,.kl-data{display:flex;align-items:center}
+.kl-detail{justify-content:space-between;gap:8px;color:#c1cfdc;font-size:13px}
+.kl-detail b{font-size:15px;white-space:nowrap}
+.kl-results{gap:clamp(12px,4vw,44px);margin:21px auto 0;max-width:390px;justify-content:center}
+.kl-ring{position:relative;width:43%;max-width:148px;aspect-ratio:1;display:grid;place-items:center;text-align:center;font-size:12px;color:#b2c2de}
+.kl-ring b{font-size:clamp(21px,3vw,28px);color:#eff3f7}
+.kl-legend{flex:1}
+.kl-legend>div{gap:8px;padding:8px 0}
+.kl-legend b{margin-left:auto}
+.kl-swatch{width:9px;height:9px;border-radius:50%}
+.kl-grades{margin-top:16px;display:grid;gap:12px}
+.kl-grade,.kl-data{gap:10px;font-size:14px}
+.kl-grade>div:first-child{width:87px}
+.kl-grade b{min-width:2.5ch;text-align:right}
+.kl-percent{width:42px;text-align:right}
+.kl-track{flex:1;overflow:hidden;border-radius:6px;height:8px;background:#090e1c}
+.kl-track>div{height:100%}
+.kl-data{margin:17px 0 8px}
+.kl-data>div:first-child{flex:1}
+.kl-data b{min-width:40px;text-align:right}
+.kl-more summary{color:#91bdff;cursor:pointer;font-size:13px;margin-top:16px}

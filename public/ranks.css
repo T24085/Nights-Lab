@@ -1,0 +1,27 @@
+.kl-ranks{min-width:0;border:1px solid #283754;border-radius:15px;background:#141e34;padding:15px;box-sizing:border-box;container-type:inline-size}
+.kl-ranks .kr-head,.kl-ranks .kr-filter{display:flex;gap:6px;align-items:center}
+.kl-ranks .kr-head h3{font-size:16px;letter-spacing:-.2px;margin:0 auto 0 0}
+.kl-ranks .kr-head a{font:600 12px "Segoe UI",sans-serif;color:#99bfff}
+.kl-ranks .kr-filter{margin:11px 0 8px}
+.kl-ranks select{font-size:12px;min-width:0;padding:6px;color:#d8e6ff;background:#25375c;border-radius:7px}
+.kl-ranks time{font-size:12px;color:#a9bad9;margin-left:auto;text-align:right}
+.kl-ranks input{width:100%;box-sizing:border-box;padding:8px 11px;background:#10192e;border:1px solid #304467;border-radius:8px;color:#eff3f7;font:13px "Segoe UI",sans-serif}
+.kl-ranks input::placeholder{color:#9badcb}
+.kl-ranks .kr-scroll{overflow:auto;max-height:clamp(204px,29vh,354px);scrollbar-width:thin;scrollbar-color:#415983 transparent;margin-top:5px}
+.kl-ranks table{width:100%;font-size:13px;line-height:1.25;border-spacing:0;text-align:left;font-variant-numeric:tabular-nums}
+.kl-ranks th{position:sticky;top:0;z-index:1;background:#141e34;color:#9bafcf;text-transform:uppercase;letter-spacing:.45px;font-size:10px;font-weight:600;height:28px}
+.kl-ranks td,.kl-ranks th{padding:0 5px;border-bottom:1px solid #ffffff0c}
+.kl-ranks td:first-child,.kl-ranks th:first-child{padding-left:0;text-align:center;color:#a9bad9}
+.kl-ranks td:nth-child(2){width:100%;overflow-wrap:anywhere;font-weight:600}
+.kl-ranks td:nth-child(3){font-size:11px;color:#b2c2de}
+.kl-ranks td:nth-child(4){color:#bad6ff;font-weight:600}
+.kl-ranks td:last-child,.kl-ranks th:last-child{padding-right:0;text-align:center}
+.kl-ranks a{color:inherit;text-decoration:none;display:block;padding:6px 0}
+.kl-ranks td:last-child a{display:grid;place-items:center;min-height:35px;color:#9cbefe}
+.kl-ranks a:hover,.kl-ranks td:last-child a:hover{color:#80e4ff;text-decoration:underline}
+.kl-ranks tbody tr:hover{background:#213151}
+.kl-ranks tbody tr:nth-child(-n+3) td:first-child{color:#94ceff;font-weight:700}
+.kl-ranks small,.kl-ranks .kr-status{display:block;color:#a7b9d7;font-size:12px;line-height:1.4;margin-top:10px}
+.kl-ranks .kr-status[hidden]{display:none}
+.kl-ranks :focus-visible{outline:2px solid #94bdff;outline-offset:-2px}
+@container (max-width:270px){.kl-ranks select{font-size:11px;padding:5px 1px}.kl-ranks time{font-size:11px}.kl-ranks td,.kl-ranks th{padding:0 3px}.kl-ranks table{font-size:12px}}

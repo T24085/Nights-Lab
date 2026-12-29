@@ -1,0 +1,21 @@
+.kl-watch{display:grid;gap:10px;padding:14px;min-width:0;width:100%;color:#f1f5ff;background:#141e34;border:1px solid #283754;border-radius:15px;container-type:inline-size;position:relative}
+.kl-watch .kw-row{display:flex;align-items:center;gap:7px;min-width:0}
+.kl-watch .kw-top{justify-content:space-between}
+.kl-watch a{color:#a9ccff;text-decoration:none;font-size:12px;font-weight:600;cursor:pointer}
+.kl-watch a:hover{color:white;text-decoration:underline}
+.kl-watch iframe{display:block;width:100%;border:none;min-height:200px;aspect-ratio:16/9;height:auto;background:#090e1c;border-radius:9px}
+.kl-watch select,.kl-watch input,.kl-watch button{font:600 13px 'Segoe UI',sans-serif;border-radius:8px;border:1px solid #304368;color:#edf3ff;background:#1d2c48;min-height:34px;padding:5px 8px;color-scheme:dark}
+.kl-watch .kw-browse button{font-size:21px;line-height:1;width:34px;padding:0;flex:none}
+.kl-watch select,.kl-watch input{min-width:0;flex:1;text-overflow:ellipsis}
+.kl-watch .kw-video{background:#10192d}
+.kl-watch .kw-live{justify-content:space-between;gap:5px}
+.kl-watch .kw-live small{font-size:12px}
+.kl-watch .kw-options{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:start;min-width:0}
+.kl-watch .kw-more{color:#add2ff}
+.kl-watch .kw-add{width:100%;margin-top:8px;background:#121e36;padding:14px;border:1px solid #416399;border-radius:12px;box-shadow:0 6px 24px #0008}
+.kl-watch .kw-add label{display:grid;gap:6px;font-weight:500;letter-spacing:0;color:#ccd9f1}
+.kl-watch .kw-add button,.kl-watch .kw-add input{display:block;margin:6px 0 0;width:100%}
+.kl-watch .kw-add input{background:#0c1526}
+.kl-watch .kw-add button{color:#c4dcff}
+.kl-watch .kw-search{margin-top:12px;border-top:1px solid #304368;padding-top:6px}
+@container (max-width:280px){.kl-watch .kw-top label{font-size:10px;letter-spacing:1px}.kl-watch .kw-browse{gap:4px}.kl-watch .kw-live a,.kl-watch .kw-live small{font-size:11px}}

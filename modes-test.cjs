@@ -1,0 +1,60 @@
+if(!process.env.LAB_TEST_PORT)throw Error('Use npm test or npm run test:browser')
+const testUrl='http://127.0.0.1:'+Number(process.env.LAB_TEST_PORT)+'/'
+const {chromium}=require('playwright'),a=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome'})
+ try{
+ const p=await b.newPage({viewport:{width:1440,height:920}})
+ p.setDefaultTimeout(6500)
+ p.on('pageerror',console.error)
+ p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,130))})
+ if(!process.env.TEST_VIDEO)await p.route('**/www.youtube-nocookie.com/**',r=>r.fulfill({body:'Video tested separately'}))
+ await p.goto(testUrl,{waitUntil:'domcontentloaded'})
+ await p.waitForSelector('.kr-scroll tbody tr');await p.waitForSelector('#hint:enabled')
+ await p.evaluate(()=>localStorage.autoTalk='false')
+ const frame=await p.locator('.kl-watch iframe').elementHandle()
+ const video=p.frameLocator('.kl-watch iframe').locator('video').first()
+ if(process.env.TEST_VIDEO){
+  await p.waitForTimeout(1500)
+  await p.locator('.kl-watch iframe').click()
+  await p.waitForTimeout(2500)
+  a.ok(await video.evaluate(el=>el.currentTime>0&&!el.paused))
+ }
+ const start=process.env.TEST_VIDEO?await video.evaluate(el=>el.currentTime):0
+ await p.waitForTimeout(1200)
+ await p.screenshot({path:'arena.png'})
+ console.log('videos',await p.locator('.kw-video option').count(),'ranks',await p.locator('.kr-scroll tbody tr').count())
+ await p.click('#blitz');await p.click('#playWhite')
+ await p.waitForSelector('#meTime.running')
+ a.equal(await p.isVisible('#coach'),false)
+ a.equal(await p.locator('.arrows').count(),0)
+ await p.click('[data-s=e2]');await p.click('[data-s=e4]')
+ await p.waitForSelector('#meTime.running')
+ a.ok(await frame.evaluate(el=>el===document.querySelector('.kl-watch iframe')))
+ if(process.env.TEST_VIDEO){
+  const now=await video.evaluate(el=>el.currentTime)
+  a.ok(now>start);console.log('Playback while moving',start,now)
+ }
+ console.log(await p.innerText('#matchState'),await p.innerText('#meTime'),await p.innerText('#oppTime'))
+ await p.evaluate(()=>{const g=JSON.parse(localStorage.knight);g.meta.clock.since-=200000;localStorage.knight=JSON.stringify(g)})
+ await p.reload({waitUntil:'domcontentloaded'});await p.waitForSelector('#resultCard:not(:empty)')
+ console.log('Timeout',await p.innerText('#resultCard'));a.match(await p.innerText('#status'),/Time/)
+ await p.click('#tournament');await p.click('#startCup')
+ for(let i=1;i<=3;i++){
+  if(i>1)await p.click('.cup-next')
+  await p.waitForSelector('#meTime.running')
+  console.log(await p.innerText('#cupPanel'))
+  await p.click('#resign');await p.click('#modal button:first-of-type')
+ }
+ await p.waitForSelector('text=Final standings');a.equal(await p.locator('.cup-next').count(),0)
+ await p.waitForTimeout(500)
+ const games=await p.evaluate(async()=>(await(await fetch('/api/stats')).json()).games)
+ a.deepEqual(games.slice(-3).map(g=>[g.mode,g.round,g.reason]),[1,2,3].map(r=>['Tournament',r,'Resigned']))
+ console.log('Timeout, increments, three tournament rounds and archived results passed.')
+ await p.setViewportSize({width:390,height:844});await p.screenshot({path:'cup-mobile.png'})
+ await p.click('#fresh');await p.click('#playWhite');await p.waitForSelector('#hint:enabled')
+ await p.click('.kw-next')
+ await p.click('#pinVideo')
+ await p.screenshot({path:'float-mobile.png'})
+ }finally{await b.close()}
+})()

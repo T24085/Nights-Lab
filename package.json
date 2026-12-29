@@ -1,0 +1,27 @@
+{
+  "name": "nights-lab",
+  "version": "1.0.0",
+  "description": "Private chess trainer, tournaments, friend games and Chess TV",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node rooms-test.cjs && node suite.cjs",
+    "test:browser": "node suite.cjs --browser"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "stockfish": "^19.0.2",
+    "vosk-browser": "^0.0.8"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

@@ -1,0 +1,27 @@
+*
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/server.cjs
+!/stats.cjs
+!/rooms.cjs
+!/ranks.cjs
+!/rooms-test.cjs
+!/api-test.cjs
+!/modes-test.cjs
+!/friend-test.cjs
+!/guide-test.cjs
+!/stats-test.cjs
+!/suite.cjs
+!/Start Knightlab.bat
+!/public/
+!/public/*
+/public/move?.wav
+/public/castle.wav
+/public/capture.wav
+!/licenses/
+!/licenses/*
+*.sqlite*
+*.dat
+.env*

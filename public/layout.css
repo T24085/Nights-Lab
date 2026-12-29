@@ -1,0 +1,103 @@
+body{max-width:1600px;padding-inline:clamp(12px,2.2vw,36px)}
+#desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,25vw,416px);gap:22px;align-items:start}
+#desk.expanded{grid-template-columns:minmax(0,1100px);justify-content:center}
+#desk main{width:100%;grid-template-columns:minmax(0,min(65%,max(440px,100vh - 215px))) minmax(286px,1fr);gap:22px}
+#desk main>section,#desk main>aside,#mediaRail,#watchBox,#rankBox{min-width:0}
+#desk main>aside{padding-top:0;gap:12px}
+#desk main>aside>article,#mediaRail>article{padding:16px}
+header{height:auto;min-height:70px;margin-bottom:14px;gap:9px;flex-wrap:wrap;padding:10px 0}
+#soloControls:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header button,header a{padding:10px 14px}
+header a{display:inline-block;text-decoration:none;border-radius:9px;font:600 14px 'Segoe UI',sans-serif;color:#cde0ff;background:#23314f}
+#homeLink[hidden],#soloControls[hidden],#mediaRail[hidden],#desk [hidden]{display:none!important}
+header #invite{background:#253e67;color:#b8ddff;border:1px solid #3e5c8e}
+header #mediaButton[aria-pressed=true]{color:#b6c7ff;background:#242c50}
+#mediaRail{display:grid;gap:12px}
+#mediaRail article{margin:0}
+#watchTools{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#watchTools button{padding:6px 9px;font-size:12px}
+#watchShell{min-width:0}
+#watchShell.floatingVideo{position:fixed;right:14px;bottom:14px;z-index:10;width:min(365px,94vw);max-height:62dvh;overflow:auto;box-shadow:0 20px 70px #000a}
+#watchShell.floatingVideo #watchTools{position:sticky;top:0;background:#141e34;z-index:3}
+#times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+#times button{padding:9px 2px;text-align:center;display:grid;align-items:center;gap:3px;border:1px solid transparent}
+#times button[aria-pressed=true]{border-color:#80baff;background:#234375;color:#edf7ff}
+#times button b{font-size:17px}
+#times button small{font-size:12px}
+#setup select{margin-left:auto}
+#setup .row button{text-align:center}
+#setup p{font-size:14px}
+#setup #cancelSetup{text-align:center}
+.clock{font:700 20px ui-monospace,Consolas,monospace;color:#bdcde7;background:#1f2c47;padding:6px 12px;border-radius:8px;letter-spacing:.4px;min-width:84px;text-align:center}
+.clock.running{background:#c0dfff;color:#0b1734}
+.clock.low{background:#ff958b;color:#2d0e18}
+#meTime{margin-left:2px}
+#matchState{line-height:1.45;color:#b5c9ee}
+#matchState h3{color:#f4f8ff}
+#matchState p{font-size:14px}
+#matchState strong{color:#94beff}
+#playArea.competition #arrowToggle,#playArea.competition #coach,#playArea.competition #evaluation,#playArea.competition nav{display:none}
+#playArea.competition #historyList{height:clamp(90px,25vh,340px)}
+#playArea.competition #resign{width:100%;padding:11px}
+#playArea.competition #historyList button{cursor:default}
+@media(max-width:1280px){
+ #desk{gap:16px}
+ #desk main{gap:16px}
+ #desk main>aside>article,#mediaRail>article{padding:12px}
+ #desk .audioRow button{padding-inline:6px}
+ #desk .audioRow label{font-size:11px}
+ header button,header a{padding:9px 11px}
+ #desk main>aside .row button{font-size:13px;padding-inline:7px}
+}
+@media(max-width:1130px) and (min-width:1000px){
+ #desk:not(.expanded) main{display:block;max-width:630px;margin:auto}
+ #desk main>aside{margin-top:12px}
+ #desk main>aside #coach{order:-1}
+}
+@media(max-width:999px){
+ #desk{display:block}
+ #desk main{margin:auto}
+ #mediaRail{margin:14px auto;max-width:960px;grid-template-columns:1fr 1fr;align-items:start}
+ #soloControls:not([hidden]){order:3;width:100%;gap:6px}
+ #soloControls>*{flex:1;text-align:center;white-space:nowrap}
+ header{gap:6px;min-height:54px;margin-bottom:6px}
+}
+@media(max-width:840px){
+ #desk main{display:block;max-width:610px}
+ #mediaRail{max-width:610px;display:flex;flex-direction:column;align-items:stretch}
+ #watchShell.floatingVideo{width:min(70vw,340px);max-height:40dvh;right:7px;bottom:6px}
+ #desk main>aside{margin-top:8px}
+ header button,header a{font-size:12px;padding:9px}
+ #soloControls:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #meTime,#oppTime{font-size:16px;min-width:62px;padding:6px}
+ #playArea.competition #color{display:none}
+}
+@media(max-width:480px){
+ body{padding-inline:10px}
+ #times{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #times button{margin-top:1px;padding:5px}
+ #setup{padding:13px}
+ #setup h3{margin:4px 0}
+ #setup p{font-size:13px}
+ #playArea.competition #status{font-size:11px}
+ #playArea.competition #me{display:none}
+}
+#watchBox .kl-watch{border:none;background:none;padding:0}
+#watchBox .kw-top label{display:none}
+#watchBox .kw-top{position:absolute;right:90px;top:-30px}
+#watchTools{margin-bottom:12px}
+#mediaRail #rankBox{margin:0}
+#watchShell.floatingVideo #watchBox .kw-top{display:none}
+#watchShell.floatingVideo #watchBox .kw-live,#watchShell.floatingVideo #watchBox .kw-browse~div{display:none}
+#watchShell.floatingVideo iframe{min-height:200px}
+@media(max-width:1130px) and (min-width:1000px){#desk .kr-setup{display:flex!important;flex-direction:column}#desk .kr-setup .kr-sidebar{order:-1}}
+#board{grid-template-rows:repeat(8,minmax(0,1fr))}
+#board .target:after{position:absolute;box-sizing:border-box;pointer-events:none}
+#playArea:not(.kr-room) section>.row b{white-space:nowrap}
+#playArea:not(.kr-room) #oppTime:not([hidden])~#arrowToggle{display:none}
+#playArea.competition #matchState{order:-3}
+#playArea #cupPanel{order:-2}
+#playArea:not(.competition) #cupPanel:not([hidden]){order:0}
+#watchShell.floatingVideo{max-height:min(45dvh,365px)}
+@media(max-width:840px){#playArea:not(.competition) #cupPanel:not([hidden]){order:-2}}
+@media(max-width:350px){#playArea #status{font-size:11px}#meTime,#oppTime{min-width:52px;font-size:14px}}

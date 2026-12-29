@@ -1,0 +1,50 @@
+.kr-room [hidden]{display:none!important}
+.kr-room section,.kr-sidebar{min-width:0}
+.kr-room .kr-player{gap:9px;min-height:49px}
+.kr-player b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.kr-player small{white-space:nowrap}
+.kr-player img{background:#adc3e6;border-radius:9px;padding:3px;width:31px}
+.kr-player[data-side=w] img{background:#455e91}
+.kr-player time{font-size:20px;line-height:1;font-weight:700;letter-spacing:.4px;font-variant-numeric:tabular-nums;background:#1c2a46;color:#bac9e3;min-width:84px;padding:8px 11px;border-radius:9px;text-align:center;margin-left:auto}
+.kr-current time{background:#a2d5ff;color:#0b1836}
+.kr-player time.kr-low{background:#713049;color:#ffe3ec}
+.kr-room #board.kr-locked button{cursor:default}
+.kr-room #board.kr-locked button:hover{filter:none}
+.kr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kr-room a{color:#add6ff;font-size:14px;font-weight:600;text-decoration:none}
+.kr-room a:hover{text-decoration:underline}
+.kr-room .kr-panel{background:linear-gradient(145deg,#1b2c52,#141e34 75%);border-color:#324871}
+.kr-panel h2{font-size:23px;letter-spacing:-.5px;margin:20px 0 8px;overflow-wrap:anywhere}
+.kr-panel p{font-size:14px}
+.kr-room form,.kr-actions{display:grid;gap:9px}
+.kr-actions form,.kr-room .kr-content{min-width:0}
+.kr-room form label{text-transform:uppercase;margin-top:8px;letter-spacing:1.1px;font-size:11px}
+.kr-room input,.kr-room select{background:#0e182e;color:#ebf4ff;border:1px solid #405882;border-radius:9px;font:15px "Segoe UI",sans-serif;padding:11px;min-width:0;width:100%}
+.kr-room form button{margin-top:8px}
+.kr-room .kr-recent{display:block;text-align:center;padding:10px;border-radius:9px;background:#26385a;margin-top:14px}
+.kr-room details{border-top:1px solid #314261;margin-top:18px;padding-top:15px;font-size:14px}
+.kr-room summary{cursor:pointer;color:#c1d5f7}
+.kr-room .kr-error{color:#ffafbb;margin:12px 0 0}
+.kr-room .kr-error:empty{display:none}
+.kr-room .kr-resign{color:#ffb2bd;background:#3e283f}
+.kr-room .kr-pgn{font-size:12px;padding:7px 10px}
+.kr-moves{display:grid;grid-template-columns:15% 1fr 1fr;gap:4px;margin-top:12px;max-height:210px;overflow:auto;font-variant-numeric:tabular-nums}
+.kr-moves>*{padding:6px}
+.kr-moves div:last-child{background:#2a4271;color:#c6e6ff;border-radius:6px}
+.kr-dialog button{text-align:center}
+@media(max-width:840px){
+ #desk main.kr-room.kr-setup,.kr-room.kr-setup{display:flex;flex-direction:column}
+ .kr-room.kr-setup .kr-sidebar{order:-1;margin-bottom:10px}
+ .kr-room input,.kr-room select{font-size:16px}
+ .kr-player time{font-size:17px;min-width:74px}
+ .kr-room:not(.kr-setup) .kr-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kr-actions p,.kr-actions a,.kr-actions .kr-resign:only-child{grid-column:1/-1}
+ .kr-panel h2{margin:12px 0 6px;font-size:21px}
+}
+
+@media(min-width:1000px) and (max-width:1130px){
+ #desk:not(.expanded) main.kr-room.kr-setup{display:flex;flex-direction:column}
+ .kr-room.kr-setup .kr-sidebar{order:-1;margin-bottom:10px}
+}
+.kr-room #board{grid-template-rows:repeat(8,minmax(0,1fr))}
+.kr-room #board .target:after{position:absolute;box-sizing:border-box;pointer-events:none}
